@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espada em AR</title>
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e0e10; font-family: system-ui, sans-serif; }
+    model-viewer { width: 100%; height: 100%; }
+    .ar-button {
+      position: absolute;
+      bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #fff; color: #111; border: none;
+      padding: 14px 28px; border-radius: 999px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+    }
+    .hint {
+      position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+      color: #aaa; font-size: 13px; text-align: center; width: 90%;
+    }
+  </style>
+</head>
+<body>
+  <p class="hint">Arraste para girar. No celular, toque em "Ver em AR".</p>
+  <model-viewer
+    src="espada.glb"
+    alt="Espada 3D"
+    ar
+    ar-modes="scene-viewer webxr quick-look"
+    ar-scale="auto"
+    camera-controls
+    touch-action="pan-y"
+    shadow-intensity="1"
+    exposure="1"
+    auto-rotate>
+    <button slot="ar-button" class="ar-button">Ver em AR</button>
+  </model-viewer>
+</body>
+</html>
